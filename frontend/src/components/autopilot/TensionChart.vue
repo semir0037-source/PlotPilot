@@ -105,6 +105,9 @@ const maxTension = computed(() => {
 
 // ==================== 加载 ====================
 async function loadTensionData() {
+  // 销毁旧实例，防止 v-if 切换导致 DOM 容器变化后旧实例失效
+  chartInstance?.dispose()
+  chartInstance = null
   loading.value = true
   error.value = null
   try {
